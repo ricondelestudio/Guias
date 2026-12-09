@@ -322,7 +322,8 @@ const bonito = t => String(t).replace(/_/g, " ");
 const unidadesDe = (c, a) => {
   const u = new Set(guias.filter(g => g.curso===c && g.asig===a && g.unidad).map(g => g.unidad));
   clavesDesc.forEach(k => { const [kc, ka, ku] = k.split("|"); if (kc===c && ka===a && ku) u.add(ku); });
-  return [...u].sort((x, y) => x.localeCompare(y, "es", {numeric:true}));
+  const primero = n => /mineduc|texto/i.test(n) ? 0 : 1;   // los textos del Mineduc van primero
+  return [...u].sort((x, y) => primero(x) - primero(y) || x.localeCompare(y, "es", {numeric:true}));
 };
 try { const s = localStorage.getItem("curso"); if (CURSOS.includes(s)) curso = s; } catch(e){}
 
