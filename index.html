@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guías Escolares</title>
-<meta name="description" content="Guías escolares de 1° a 5° Básico para descargar.">
+<meta name="description" content="Guías escolares de 1° a 4° Básico para descargar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffd54a'/%3E%3Cpath d='M12 20c7-3 14-3 20 1v28c-6-4-13-4-20-1z' fill='%23fff' stroke='%232f6fd6' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M52 20c-7-3-14-3-20 1v28c6-4 13-4 20-1z' fill='%23fff' stroke='%232f6fd6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
@@ -32,13 +32,6 @@
   header p{margin:2px 0 0;opacity:.92}
   .instalar{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--accent-2);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
   .instalar[hidden]{display:none}
-  .botones-cab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .botones-cab .instalar{margin-top:0}
-  .actualizar svg{width:16px;height:16px}
-  .actualizar.girando svg{animation:gira .8s linear infinite}
-  .actualizar:disabled{opacity:.8;cursor:default}
-  #aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1f2228;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .2s, transform .2s;z-index:900;pointer-events:none;white-space:nowrap}
-  #aviso.ver{opacity:1;transform:translate(-50%,0)}
   dialog#ayuda{border:0;border-radius:18px;padding:22px;max-width:340px;background:var(--card);color:var(--text)}
   dialog#ayuda::backdrop{background:rgba(15,18,25,.6)}
   dialog#ayuda h3{margin:0 0 8px}
@@ -54,21 +47,6 @@
   #ayudaFlecha[hidden]{display:none}
   #ayudaFlecha span{display:block;font-size:34px;line-height:1}
   @keyframes rebote{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-  /* Guía paso a paso para iPhone: queda fija arriba para que se vea aunque el menú Compartir esté abierto */
-  #guiaIOS{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:1000;max-width:480px;margin:0 auto;background:#fff;color:#1c1c1e;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px 12px 8px}
-  #guiaIOS[hidden],#guiaFlecha[hidden]{display:none}
-  #guiaIOS .gi-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:16px;margin-bottom:2px}
-  #guiaIOS .gi-cab button{flex:none;border:0;background:#e9e9ee;color:#1c1c1e;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer}
-  #guiaIOS .gi-paso{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e5e5ea;font-size:15px;line-height:1.3}
-  #guiaIOS .gi-paso:first-of-type{border-top:0}
-  #guiaIOS .gi-n{flex:none;width:24px;height:24px;border-radius:50%;background:#2f6fd6;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
-  #guiaIOS .gi-ico{flex:none;width:36px;height:36px;border-radius:10px;background:#f2f2f7;display:grid;place-items:center;color:#007aff}
-  #guiaIOS .gi-ico svg{width:21px;height:21px}
-  #guiaIOS .gi-ico.gris{color:#1c1c1e}
-  #guiaIOS .gi-nota{font-size:12px;color:#6b7079;margin-top:2px}
-  #guiaIOS .gi-listo{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px;background:#e8f6ee;color:#1f7a45;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-  #guiaFlecha{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));z-index:1000;transform:translateX(-50%);background:#2f6fd6;color:#fff;font-weight:800;font-size:14px;text-align:center;padding:6px 14px 4px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:rebote 1s ease-in-out infinite;pointer-events:none}
-  #guiaFlecha span{display:block;font-size:24px;line-height:1}
   .doodles{position:absolute;right:0;top:0;height:100%;width:min(560px,60%);pointer-events:none}
   .doodles .f{animation:flota 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   .doodles .f2{animation-duration:6.5s;animation-delay:-2s}
@@ -82,7 +60,7 @@
 
   /* ---------- Cursos ---------- */
   .panel{max-width:1040px;margin:-54px auto 0;padding:0 16px;position:relative;z-index:2}
-  .cursos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
   .curso{border:0;background:transparent;color:var(--text);font-weight:900;font-size:18px;padding:12px 6px;border-radius:14px;cursor:pointer;line-height:1.1}
   .curso small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:3px}
   .curso[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,111,214,.35)}
@@ -97,6 +75,13 @@
   .materia .ico svg{width:40px;height:40px}
   .materia b{font-size:16px}
   .materia span{color:var(--muted);font-size:13px}
+  .desc{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+  .unidades{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .unidad{--c:var(--accent);text-align:left;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit}
+  .unidad b{font-size:16px}
+  .unidad span{color:var(--muted);font-size:13px}
+  .unidad[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+  .descLista{margin:0 0 14px;padding:12px 14px;background:var(--card);border-left:5px solid var(--accent);border-radius:12px;white-space:pre-line;color:var(--text)}
   .materia[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card))}
   @media (max-width:760px){ .materias{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:480px){ .materias{grid-template-columns:repeat(2,1fr)} }
@@ -215,10 +200,7 @@
     <div>
       <h1>Guías Escolares</h1>
       <p>Elige el curso y la asignatura para ver y descargar las guías.</p>
-      <div class="botones-cab">
-        <button class="instalar actualizar" id="actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Actualizar</button>
-        <button class="instalar" id="instalar" hidden>📲 Agregar al celular</button>
-      </div>
+      <button class="instalar" id="instalar" hidden>📲 Agregar al celular</button>
     </div>
   </div>
   <svg class="ola" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 240 0, 480 34, 720 18 S 1200 0, 1440 16 V34 H0z" fill="var(--bg)"/></svg>
@@ -230,10 +212,16 @@
   <h2 id="tituloMaterias">Asignaturas</h2>
   <div class="materias" id="materias"></div>
 
+  <div id="unidadesBox" hidden>
+    <h2 id="tituloUnidades">Unidades</h2>
+    <div class="unidades" id="unidades"></div>
+  </div>
+
   <div class="tools">
     <h2 id="tituloLista">Guías</h2>
     <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Buscar guía"></label>
   </div>
+  <p class="descLista" id="descLista" hidden></p>
   <div class="galeria" id="list"></div>
 </div>
 <footer>Página hecha por apoderados · Se actualiza cada vez que se sube una guía nueva</footer>
@@ -257,17 +245,10 @@
   <button id="ayudaOk">Entendido</button>
   <div id="ayudaFlecha" hidden><span>⬇️</span>Compartir</div>
 </dialog>
-<div id="guiaIOS" role="dialog" aria-label="Cómo agregar al iPhone" hidden>
-  <div class="gi-cab">📲 Agregar al iPhone en 3 toques <button id="guiaCerrar" aria-label="Cerrar">✕</button></div>
-  <div id="guiaPasos"></div>
-  <div class="gi-nota">Estas instrucciones se quedan aquí arriba mientras lo haces.</div>
-  <button class="gi-listo" id="guiaListo">✅ Ya la agregué</button>
-</div>
-<div id="guiaFlecha" hidden>Toca Compartir aquí abajo<span>⬇</span></div>
 <iframe id="impresion" title="Impresión" style="position:fixed;width:0;height:0;border:0;visibility:hidden" aria-hidden="true"></iframe>
 
 <script>
-const CURSOS = ["1° Básico","2° Básico","3° Básico","4° Básico","5° Básico"];
+const CURSOS = ["1° Básico","2° Básico","3° Básico","4° Básico"];
 const SVG = {
   lenguaje:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M5 12c6-3 13-3 19 1v25c-6-4-13-4-19-1z" fill="#fff"/><path d="M43 12c-6-3-13-3-19 1v25c6-4 13-4 19-1z" fill="#fff"/><text x="14.5" y="30" font-family="Nunito,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none">A</text><text x="33.5" y="30" font-family="Nunito,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none">a</text></svg>',
   matematicas:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><rect x="5" y="5" width="38" height="38" rx="9" fill="#fff"/><path d="M16 11v10M11 16h10M27 16h10M12 28l8 8M20 28l-8 8M27 32h10"/><circle cx="32" cy="27.5" r="1.3" fill="currentColor"/><circle cx="32" cy="36.5" r="1.3" fill="currentColor"/></svg>',
@@ -335,7 +316,14 @@ const linkGuia = g => `${location.origin}${location.pathname}?g=${encodeURICompo
 const linkWa = g => "https://wa.me/?text=" + encodeURIComponent(`📚 Guía de ${g.asig} (${g.curso}): ${g.titulo}\n${linkGuia(g)}`);
 
 // ---------- Estado y pintado ----------
-let guias = [], curso = CURSOS[0], materia = null;
+let guias = [], curso = CURSOS[0], materia = null, unidad = null;
+let descr = {}, clavesDesc = new Set();   // descripciones de carpetas: "curso|asignatura|unidad"
+const bonito = t => String(t).replace(/_/g, " ");
+const unidadesDe = (c, a) => {
+  const u = new Set(guias.filter(g => g.curso===c && g.asig===a && g.unidad).map(g => g.unidad));
+  clavesDesc.forEach(k => { const [kc, ka, ku] = k.split("|"); if (kc===c && ka===a && ku) u.add(ku); });
+  return [...u].sort((x, y) => x.localeCompare(y, "es", {numeric:true}));
+};
 try { const s = localStorage.getItem("curso"); if (CURSOS.includes(s)) curso = s; } catch(e){}
 
 function pintarCursos(){
@@ -349,15 +337,18 @@ function pintarMaterias(){
   document.getElementById("materias").innerHTML = MATERIAS.map(m => {
     const n = guias.filter(g => g.curso===curso && g.asig===m.n).length;
     return `<button class="materia" style="--c:var(${m.c})" aria-pressed="${materia===m.n}" data-m="${m.n}">
-      <div class="ico">${m.i}</div><b>${m.n}</b><span>${n} guía${n===1?"":"s"}</span></button>`;
+      <div class="ico">${m.i}</div><b>${m.n}</b><span>${n} guía${n===1?"":"s"}</span>${descr[`${curso}|${m.n}|`] ? `<em class="desc">${esc(descr[`${curso}|${m.n}|`])}</em>` : ""}</button>`;
   }).join("");
 }
 const vacio = `<div class="empty"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 22c13-5 26-5 40 3v44c-14-8-27-8-40-3z" fill="#fff" stroke="#9aa0aa" stroke-width="3" stroke-linejoin="round"/><path d="M100 22c-13-5-26-5-40 3v44c14-8 27-8 40-3z" fill="#fff" stroke="#9aa0aa" stroke-width="3" stroke-linejoin="round"/><path d="M88 8l3 7 7 .7-5.3 4.8 1.5 7-6.2-3.6-6.2 3.6 1.5-7-5.3-4.8 7-.7z" fill="#ffd54a"/></svg>Todavía no hay guías aquí. ¡Pronto se subirán!</div>`;
 
 function pintarLista(){
   const q = document.getElementById("q").value.trim().toLowerCase();
-  document.getElementById("tituloLista").textContent = materia ? `Guías de ${materia}` : `Todas las guías de ${curso}`;
-  const res = guias.filter(g => g.curso===curso && (!materia || g.asig===materia) && (g.titulo+" "+g.asig).toLowerCase().includes(q))
+  document.getElementById("tituloLista").textContent = materia ? (unidad ? `${materia} · ${bonito(unidad)}` : `Guías de ${materia}`) : `Todas las guías de ${curso}`;
+  const dl = document.getElementById("descLista");
+  const txt = materia ? (descr[`${curso}|${materia}|${unidad || ""}`] || "") : "";
+  dl.textContent = txt; dl.hidden = !txt;
+  const res = guias.filter(g => g.curso===curso && (!materia || g.asig===materia) && (!unidad || g.unidad===unidad) && (g.titulo+" "+g.asig).toLowerCase().includes(q))
                    .sort((a,b)=>b.fecha.localeCompare(a.fecha) || a.titulo.localeCompare(b.titulo));
   document.getElementById("list").innerHTML = res.length ? res.map(g => {
     const i = guias.indexOf(g), ver = VISIBLE.test(g.archivo);
@@ -367,7 +358,7 @@ function pintarLista(){
         ${ver?`<span class="lupa">${I.ojo} Ver guía</span>`:""}
       </button>
       <div class="cuerpo">
-        <div><h3>${esc(g.titulo)}</h3>${g.fecha?`<div class="date">${fmt(g.fecha)}</div>`:""}</div>
+        <div><h3>${esc(g.titulo)}</h3>${(g.unidad||g.fecha)?`<div class="date">${[g.unidad?esc(bonito(g.unidad)):"", g.fecha?fmt(g.fecha):""].filter(Boolean).join(" · ")}</div>`:""}</div>
         <div class="acciones">
           <a class="btn prim" href="${esc(g.archivo)}" download>${I.bajar}<span>Descargar</span></a>
           ${ver?`<button class="btn sec" data-ver="${i}" aria-label="Ver ${esc(g.titulo)}">${I.ojo}</button>`:""}
@@ -378,7 +369,20 @@ function pintarLista(){
   }).join("") : vacio;
   document.querySelectorAll(".portada[data-src]").forEach(el => vigia.observe(el));
 }
-function pintar(){ pintarCursos(); pintarMaterias(); pintarLista(); }
+function pintarUnidades(){
+  const caja = document.getElementById("unidadesBox");
+  const us = materia ? unidadesDe(curso, materia) : [];
+  if (!us.length) { caja.hidden = true; return; }
+  caja.hidden = false;
+  document.getElementById("tituloUnidades").textContent = `Unidades de ${materia}`;
+  document.getElementById("unidades").innerHTML = us.map(u => {
+    const n = guias.filter(g => g.curso===curso && g.asig===materia && g.unidad===u).length;
+    const d = descr[`${curso}|${materia}|${u}`];
+    return `<button class="unidad" style="--c:var(${mat(materia).c})" aria-pressed="${unidad===u}" data-u="${esc(u)}">
+      <b>${esc(bonito(u))}</b><span>${n} guía${n===1?"":"s"}</span>${d ? `<em class="desc">${esc(d)}</em>` : ""}</button>`;
+  }).join("");
+}
+function pintar(){ pintarCursos(); pintarMaterias(); pintarUnidades(); pintarLista(); }
 
 // ---------- Visor ----------
 const visor = document.getElementById("visor");
@@ -434,10 +438,7 @@ const esSafariIOS = esIOS && /safari/i.test(navigator.userAgent) && !/crios|fxio
 const ICONO_COMPARTIR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
 const yaInstalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; if (!yaInstalada) botonInstalar.hidden = false; });
-// En iPhone, Safari no sabe si la página ya está en la pantalla de inicio: se recuerda cuando la persona toca "Ya la agregué"
-let marcadaAgregada = false;
-try { marcadaAgregada = localStorage.getItem("appAgregada") === "1"; } catch(e) {}
-if (!yaInstalada && !(esIOS && marcadaAgregada) && (esIOS || matchMedia("(pointer:coarse)").matches)) botonInstalar.hidden = false;
+if (!yaInstalada && (esIOS || matchMedia("(pointer:coarse)").matches)) botonInstalar.hidden = false;
 function ayuda(texto, pasos, opciones = {}){
   document.getElementById("ayudaTexto").textContent = texto;
   document.getElementById("ayudaPasos").innerHTML = pasos.map(p => `<li><span>${p}</span></li>`).join("");
@@ -447,35 +448,12 @@ function ayuda(texto, pasos, opciones = {}){
 }
 botonInstalar.addEventListener("click", async () => {
   if (pedidoInstalar) { pedidoInstalar.prompt(); const r = await pedidoInstalar.userChoice; if (r.outcome === "accepted") botonInstalar.hidden = true; pedidoInstalar = null; return; }
-  if (esIOS && esSafariIOS) guiaIOS();
+  if (esIOS && esSafariIOS) ayuda("Así queda la página como una app en tu iPhone:", [`Toca el botón <b>Compartir</b> ${ICONO_COMPARTIR} (abajo en la pantalla; si no lo ves, toca <b>⋯</b>).`, "Desliza hacia arriba y elige <b>Agregar a inicio</b>.", "Toca <b>Agregar</b> (arriba a la derecha)."], { flecha: !/ipad/i.test(navigator.userAgent) && !(navigator.platform === "MacIntel") });
   else if (esIOS) ayuda("Para agregarla al iPhone necesitas Safari:", ["Toca <b>Copiar enlace</b> aquí abajo y pégalo en <b>Safari</b>.", `En Safari toca <b>Compartir</b> ${ICONO_COMPARTIR}.`, "Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>."], { copiar: true });
   else ayuda("Así queda la página como una app en tu celular:", ["Toca el menú <b>⋮</b> del navegador (arriba a la derecha).", "Elige <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.", "Confirma con <b>Agregar</b>."]);
 });
 document.getElementById("ayudaOk").addEventListener("click", () => document.getElementById("ayuda").close());
-
-// Guía para iPhone (Safari): franja fija arriba con los mismos íconos que muestra el iPhone
-const GI = {
-  compartir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>',
-  vermas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>',
-  inicio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>'
-};
-function guiaIOS(){
-  const paso = (n, ico, txt, gris) => `<div class="gi-paso"><span class="gi-n">${n}</span><span class="gi-ico${gris ? " gris" : ""}">${ico}</span><span>${txt}</span></div>`;
-  document.getElementById("guiaPasos").innerHTML =
-    paso(1, GI.compartir, "Toca <b>Compartir</b> abajo en la pantalla. Si no lo ves, toca primero <b>⋯</b>.") +
-    paso(2, GI.vermas, "En el menú que se abre, toca <b>Ver más</b> o desliza el menú hacia arriba.", true) +
-    paso(3, GI.inicio, "Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>. ¡Listo!", true);
-  document.getElementById("guiaIOS").hidden = false;
-  document.getElementById("guiaFlecha").hidden = /ipad/i.test(navigator.userAgent) || navigator.platform === "MacIntel";
-  scrollTo({top: 0, behavior: "smooth"});
-}
-function cerrarGuiaIOS(){ document.getElementById("guiaIOS").hidden = true; document.getElementById("guiaFlecha").hidden = true; }
-document.getElementById("guiaListo").addEventListener("click", () => {
-  try { localStorage.setItem("appAgregada", "1"); } catch(e) {}
-  cerrarGuiaIOS();
-  botonInstalar.hidden = true;
-});
-document.getElementById("guiaCerrar").addEventListener("click", cerrarGuiaIOS);document.getElementById("ayudaCopiar").addEventListener("click", async e => {
+document.getElementById("ayudaCopiar").addEventListener("click", async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "✅ Enlace copiado"; }
   catch { prompt("Copia este enlace y ábrelo en Safari:", location.href); }
@@ -489,14 +467,20 @@ visor.addEventListener("close", () => { turnoVisor++; document.getElementById("v
 // ---------- Eventos ----------
 document.getElementById("cursos").addEventListener("click", e => {
   const b = e.target.closest(".curso"); if(!b) return;
-  curso = b.dataset.c; materia = null;
+  curso = b.dataset.c; materia = null; unidad = null;
   try { localStorage.setItem("curso", curso); } catch(e){}
   pintar();
 });
 document.getElementById("materias").addEventListener("click", e => {
   const b = e.target.closest(".materia"); if(!b) return;
-  materia = materia===b.dataset.m ? null : b.dataset.m;
-  pintarMaterias(); pintarLista();
+  materia = materia===b.dataset.m ? null : b.dataset.m; unidad = null;
+  pintarMaterias(); pintarUnidades(); pintarLista();
+  document.getElementById("tituloLista").scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("unidades").addEventListener("click", e => {
+  const b = e.target.closest(".unidad"); if(!b) return;
+  unidad = unidad===b.dataset.u ? null : b.dataset.u;
+  pintarUnidades(); pintarLista();
   document.getElementById("tituloLista").scrollIntoView({behavior:"smooth", block:"start"});
 });
 document.getElementById("list").addEventListener("click", e => {
@@ -507,73 +491,62 @@ document.getElementById("q").addEventListener("input", pintarLista);
 
 // ---------- Lectura de las guías desde las carpetas de GitHub ----------
 // Carpetas: guias/<curso>/<asignatura>/<archivo>
-const CARPETA_CURSO = {"1-basico":"1° Básico","2-basico":"2° Básico","3-basico":"3° Básico","4-basico":"4° Básico","5-basico":"5° Básico"};
+const CARPETA_CURSO = {"1-basico":"1° Básico","2-basico":"2° Básico","3-basico":"3° Básico","4-basico":"4° Básico"};
 const CARPETA_MATERIA = {"lenguaje":"Lenguaje","matematicas":"Matemáticas","ciencias":"Ciencias","historia":"Historia","ingles":"Inglés"};
 const EXT = /\.(pdf|docx?|pptx?|xlsx?|jpe?g|png)$/i;
 
 const codificar = r => r.split("/").map(encodeURIComponent).join("/");
 function desdeRutas(rutas){
   const hay = new Set(rutas);
-  return rutas.map(ruta => {
+  const guias = [], descs = [];
+  rutas.forEach(ruta => {
     const p = ruta.split("/");
-    if (p.length !== 4 || p[0] !== "guias" || !EXT.test(p[3])) return null;
+    // guias/<curso>/<asignatura>/<archivo>  o  guias/<curso>/<asignatura>/<unidad>/<archivo>
+    if (p[0] !== "guias" || (p.length !== 4 && p.length !== 5)) return;
     const curso = CARPETA_CURSO[p[1].toLowerCase()], asig = CARPETA_MATERIA[p[2].toLowerCase()];
-    if (!curso || !asig) return null;
-    let nombre = p[3].replace(EXT, ""), fecha = "";
+    if (!curso || !asig) return;
+    const unidad = p.length === 5 ? p[3] : "";
+    const archivo = p[p.length - 1];
+    if (/^descripcion\.txt$/i.test(archivo)) { descs.push({clave: [curso, asig, unidad].join("|"), ruta}); return; }
+    if (!EXT.test(archivo)) return;
+    let nombre = archivo.replace(EXT, ""), fecha = "";
     const m = nombre.match(/^(\d{4}-\d{2}-\d{2})[\s_-]*(.*)$/);
     if (m) { fecha = m[1]; nombre = m[2] || nombre; }
     nombre = nombre.replace(/[_]+/g, " ").trim();
-    const rutaPortada = `portadas/${p[1]}/${p[2]}/${p[3].replace(EXT, "")}.jpg`;
-    return {curso, asig, titulo: nombre, fecha, archivo: codificar(ruta), portada: hay.has(rutaPortada) ? codificar(rutaPortada) : ""};
-  }).filter(Boolean);
+    const rutaPortada = `portadas/${p.slice(1, -1).join("/")}/${archivo.replace(EXT, "")}.jpg`;
+    guias.push({curso, asig, unidad, titulo: nombre, fecha, archivo: codificar(ruta), portada: hay.has(rutaPortada) ? codificar(rutaPortada) : ""});
+  });
+  return {guias, descs};
 }
 
-let versionPagina = null;   // huella de index.html, para saber si cambió el diseño
-async function cargarGuias(sinCache){
+async function cargarDescripciones(descs){
+  await Promise.all(descs.map(async d => {
+    try {
+      const r = await fetch(codificar(d.ruta));
+      if (r.ok) descr[d.clave] = (await r.text()).replace(/^\uFEFF/, "").trim();
+    } catch(e) {}
+  }));
+}
+
+async function cargarGuias(){
   const h = location.hostname;
-  const opc = sinCache ? {cache:"no-store"} : {};
-  if (!h.endsWith(".github.io")) return fetch("guias.json", opc).then(r=>r.ok?r.json():Promise.reject()).catch(()=>EJEMPLO);
+  if (!h.endsWith(".github.io")) return fetch("guias.json").then(r=>r.ok?r.json():Promise.reject()).catch(()=>EJEMPLO).then(a => ({guias:a, descs:[]}));
   const usuario = h.replace(".github.io","");
   const repo = location.pathname.split("/").filter(Boolean)[0] || h;
   for (const rama of ["main","master"]) {
-    const r = await fetch(`https://api.github.com/repos/${usuario}/${repo}/git/trees/${rama}?recursive=1`, opc);
-    if (r.ok) {
-      const d = await r.json();
-      const idx = d.tree.find(t => t.path === "index.html");
-      if (idx) { if (versionPagina === null) versionPagina = idx.sha; else if (idx.sha !== versionPagina) return {nuevaPagina: idx.sha}; }
-      return desdeRutas(d.tree.filter(t=>t.type==="blob").map(t=>t.path));
-    }
+    const r = await fetch(`https://api.github.com/repos/${usuario}/${repo}/git/trees/${rama}?recursive=1`);
+    if (r.ok) { const d = await r.json(); return desdeRutas(d.tree.filter(t=>t.type==="blob").map(t=>t.path)); }
   }
   throw new Error("sin acceso");
 }
 
-// ---------- Botón Actualizar ----------
-function aviso(texto){
-  const a = document.getElementById("aviso");
-  a.textContent = texto; a.classList.add("ver");
-  clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("ver"), 2600);
-}
-document.getElementById("actualizar").addEventListener("click", async e => {
-  const b = e.currentTarget; if (b.disabled) return;
-  b.disabled = true; b.classList.add("girando");
-  try {
-    const antes = guias.length;
-    const d = await cargarGuias(true);
-    if (d && d.nuevaPagina) { aviso("✨ Hay una versión nueva, cargando…"); setTimeout(() => location.replace(location.pathname + "?v=" + d.nuevaPagina.slice(0, 7)), 700); return; }
-    guias = d; pintar();
-    const nuevas = guias.length - antes;
-    aviso(nuevas > 0 ? `✅ ${nuevas} guía${nuevas === 1 ? "" : "s"} nueva${nuevas === 1 ? "" : "s"}` : "✅ Todo al día");
-  } catch (err) {
-    aviso("No se pudo actualizar. Revisa tu internet.");
-  } finally { b.disabled = false; b.classList.remove("girando"); }
-});
-
-cargarGuias().then(d => {
-  guias = d;
+cargarGuias().then(async d => {
+  guias = d.guias; clavesDesc = new Set(d.descs.map(x => x.clave));
+  await cargarDescripciones(d.descs);
   // Link compartido: ?g=ruta → abre esa guía directo
   const pedida = new URLSearchParams(location.search).get("g");
   const g = pedida && guias.find(x => x.archivo === pedida);
-  if (g) { curso = g.curso; materia = g.asig; }
+  if (g) { curso = g.curso; materia = g.asig; unidad = g.unidad || null; }
   pintar();
   if (g && VISIBLE.test(g.archivo)) abrirVisor(g);
 }).catch(() => {
@@ -581,6 +554,5 @@ cargarGuias().then(d => {
   document.getElementById("list").innerHTML = `<div class="empty">No pudimos cargar las guías. Intenta de nuevo en unos minutos.</div>`;
 });
 </script>
-<div id="aviso" role="status" aria-live="polite"></div>
 </body>
 </html>
