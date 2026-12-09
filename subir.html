@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subir guía</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--text:#22252b;--muted:#6b7079;--line:#e6e2d8;--accent:#2f6fd6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45}
+  main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:26px;margin:6px 0 4px}
+  p.sub{margin:0 0 18px;color:var(--muted)}
+  h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  h2 span{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+  .grid{display:grid;gap:10px}
+  .cursos{grid-template-columns:1fr 1fr}
+  button.op{font:inherit;font-weight:800;font-size:18px;padding:16px 10px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+  button.op[aria-pressed="true"]{border-color:var(--c,var(--accent));background:var(--c,var(--accent));color:#fff}
+  .materias button.op{text-align:left;padding-left:18px;font-size:19px}
+  #paso2,#paso3{display:none}
+  .go{display:block;text-align:center;text-decoration:none;background:#1fa855;color:#fff;font-weight:900;font-size:20px;padding:18px;border-radius:16px;box-shadow:0 4px 12px rgba(31,168,85,.35)}
+  .caja{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+  .caja ol{margin:6px 0 0;padding-left:22px}
+  .caja li{margin:4px 0}
+  .tip{font-size:14px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>📚 Subir una guía</h1>
+  <p class="sub">Elige el curso y la asignatura, y sube el archivo.</p>
+
+  <h2><span>1</span> ¿Qué curso?</h2>
+  <div class="grid cursos" id="cursos"></div>
+
+  <div id="paso2">
+    <h2><span>2</span> ¿Qué asignatura?</h2>
+    <div class="grid materias" id="materias"></div>
+  </div>
+
+  <div id="paso3">
+    <h2><span>3</span> Sube el archivo</h2>
+    <a class="go" id="ir" target="_blank" rel="noopener">⬆️ Abrir y elegir archivo</a>
+    <div class="caja">
+      <b id="donde"></b>
+      <ol>
+        <li>Toca <b>choose your files</b> y elige la guía.</li>
+        <li>Baja y toca el botón verde <b>Commit changes</b>.</li>
+        <li>¡Listo! En 1 o 2 minutos aparece en la página.</li>
+      </ol>
+    </div>
+    <p class="tip">💡 Si el nombre del archivo empieza con la fecha, la página lo ordena solo. Ejemplo: <b>2026-12-09 Fracciones.pdf</b></p>
+  </div>
+</main>
+
+<script>
+const REPO = "https://github.com/ricondelestudio/Guias/upload/main/guias/";
+const CURSOS = [["1-basico","1° Básico"],["2-basico","2° Básico"],["3-basico","3° Básico"],["4-basico","4° Básico"]];
+const MATERIAS = [["lenguaje","Lenguaje","#e0576b"],["matematicas","Matemáticas","#2f6fd6"],["ciencias","Ciencias","#2e9e6a"],["historia","Historia","#c98a1b"],["ingles","Inglés","#8a5cd1"]];
+let curso = null, materia = null;
+const $ = id => document.getElementById(id);
+
+$("cursos").innerHTML = CURSOS.map(([k,n]) => `<button class="op" data-k="${k}" aria-pressed="false">${n}</button>`).join("");
+$("materias").innerHTML = MATERIAS.map(([k,n,c]) => `<button class="op" data-k="${k}" style="--c:${c}" aria-pressed="false">${n}</button>`).join("");
+
+function marcar(caja, k){ caja.querySelectorAll(".op").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); }
+function actualizar(){
+  if (!curso || !materia) { $("paso3").style.display = "none"; return; }
+  $("ir").href = REPO + curso + "/" + materia;
+  $("donde").textContent = "Se subirá a: " + CURSOS.find(c => c[0] === curso)[1] + " · " + MATERIAS.find(m => m[0] === materia)[1];
+  $("paso3").style.display = "block";
+  $("paso3").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("cursos").addEventListener("click", e => {
+  const b = e.target.closest(".op"); if (!b) return;
+  curso = b.dataset.k; marcar($("cursos"), curso);
+  $("paso2").style.display = "block"; actualizar();
+});
+$("materias").addEventListener("click", e => {
+  const b = e.target.closest(".op"); if (!b) return;
+  materia = b.dataset.k; marcar($("materias"), materia); actualizar();
+});
+</script>
+</body>
+</html>
