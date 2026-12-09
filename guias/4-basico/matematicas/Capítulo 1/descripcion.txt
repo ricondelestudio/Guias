@@ -1,1 +1,4 @@
-Números hasta 10.000 
+Numbers up to 10.000
+Comparing and ordering numbers
+Place Value
+Composing & Decomposing
