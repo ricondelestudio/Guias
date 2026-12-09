@@ -404,12 +404,16 @@ async function abrirVisor(g){
   try {
     const pdf = await abrirPdf(g.archivo);
     const ancho = Math.min(caja.clientWidth - 32, 900);
+    let mostradas = 0, ultimoError = null;
     for (let n = 1; n <= pdf.numPages; n++) {
-      const c = await dibujar(pdf, n, ancho);
+      let c;
+      try { c = await dibujar(pdf, n, ancho); }
+      catch(err) { ultimoError = err; console.error("Página", n, err); continue; }
       if (t !== turnoVisor || !visor.open) return;
-      if (n === 1) caja.innerHTML = "";
-      caja.appendChild(c);
+      if (!mostradas) caja.innerHTML = "";
+      caja.appendChild(c); mostradas++;
     }
+    if (!mostradas) throw (ultimoError || new Error("sin páginas"));
   } catch(e) {
     if (t === turnoVisor) caja.innerHTML = `<div class="vmsg">No se pudo mostrar la guía aquí. Usa el botón Descargar.</div>`;
   }
