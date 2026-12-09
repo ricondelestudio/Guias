@@ -217,7 +217,7 @@
     <div class="unidades" id="unidades"></div>
   </div>
 
-  <div class="tools">
+  <div class="tools" id="herramientas">
     <h2 id="tituloLista">Guías</h2>
     <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Buscar guía"></label>
   </div>
@@ -348,9 +348,16 @@ function pintarLista(){
   document.getElementById("tituloLista").textContent = materia ? (unidad ? `${materia} · ${bonito(unidad)}` : `Guías de ${materia}`) : `Todas las guías de ${curso}`;
   const dl = document.getElementById("descLista");
   const txt = materia ? (descr[`${curso}|${materia}|${unidad || ""}`] || "") : "";
-  dl.textContent = txt; dl.hidden = !txt;
-  const res = guias.filter(g => g.curso===curso && (!materia || g.asig===materia) && (!unidad || g.unidad===unidad) && (g.titulo+" "+g.asig).toLowerCase().includes(q))
+  dl.textContent = txt; dl.hidden = !txt || !materia;
+  // Las guías solo se muestran al entrar a una carpeta: asignatura sin unidades, o una unidad elegida
+  const us = materia ? unidadesDe(curso, materia) : [];
+  const sinElegir = !materia || (us.length && !unidad);
+  const res = guias.filter(g => g.curso===curso && materia && g.asig===materia && (unidad ? g.unidad===unidad : (!us.length || !g.unidad)) && (g.titulo+" "+g.asig).toLowerCase().includes(q))
                    .sort((a,b)=>b.fecha.localeCompare(a.fecha) || a.titulo.localeCompare(b.titulo));
+  const ocultar = !materia || (sinElegir && !res.length && !q);
+  document.getElementById("herramientas").style.display = ocultar ? "none" : "";
+  document.getElementById("list").style.display = ocultar ? "none" : "";
+  if (ocultar) { document.getElementById("list").innerHTML = ""; return; }
   document.getElementById("list").innerHTML = res.length ? res.map(g => {
     const i = guias.indexOf(g), ver = VISIBLE.test(g.archivo);
     return `<article class="tarjeta" style="--c:var(${mat(g.asig).c})">
