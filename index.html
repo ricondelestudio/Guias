@@ -59,6 +59,11 @@
   @media (max-width:640px){ .doodles{width:100%;opacity:.35} }
 
   /* ---------- Cursos ---------- */
+  .aviso{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 6px 18px rgba(31,85,176,.10)}
+  .aviso .ic{font-size:30px;line-height:1;flex-shrink:0}
+  .aviso h2{margin:0 0 4px;font-size:18px;font-weight:900}
+  .aviso p{margin:0;color:var(--muted);font-size:15px}
+  .aviso p b{color:var(--text)}
   .panel{max-width:1040px;margin:-54px auto 0;padding:0 16px;position:relative;z-index:2}
   .cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
   .curso{border:0;background:transparent;color:var(--text);font-weight:900;font-size:18px;padding:12px 6px;border-radius:14px;cursor:pointer;line-height:1.1}
@@ -207,6 +212,13 @@
 </header>
 
 <div class="panel">
+  <aside class="aviso" aria-label="Sobre esta página">
+    <div class="ic" aria-hidden="true">💙</div>
+    <div>
+      <h2>¿Por qué existe esta página?</h2>
+      <p>Rincon del Estudio nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1° a 4° Básico. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
+    </div>
+  </aside>
   <div class="cursos" id="cursos" role="group" aria-label="Cursos"></div>
 
   <h2 id="tituloMaterias">Asignaturas</h2>
