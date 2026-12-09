@@ -1,1 +1,4 @@
-Números hasta 10.000 
+• Additions and Subtractions up to 10,000
+• Subtraction of 3 digits numbers
+• Rounding
+• Estimation of additions and subtractions
