@@ -75,7 +75,7 @@
   .materia .ico svg{width:40px;height:40px}
   .materia b{font-size:16px}
   .materia span{color:var(--muted);font-size:13px}
-  .desc{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+  .desc{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
   .unidades{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
   .unidad{--c:var(--accent);text-align:left;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit}
   .unidad b{font-size:16px}
@@ -522,7 +522,7 @@ function desdeRutas(rutas){
 async function cargarDescripciones(descs){
   await Promise.all(descs.map(async d => {
     try {
-      const r = await fetch(codificar(d.ruta));
+      const r = await fetch(codificar(d.ruta) + "?v=" + Date.now(), {cache:"no-store"});
       if (r.ok) descr[d.clave] = (await r.text()).replace(/^\uFEFF/, "").trim();
     } catch(e) {}
   }));
