@@ -468,7 +468,7 @@ function pintarLista(){
         ${ver?`<span class="lupa">${I.ojo} Ver guía</span>`:""}
       </button>
       <div class="cuerpo">
-        <div><h3>${esc(g.titulo)}</h3>${(g.unidad||g.fecha)?`<div class="date">${[g.unidad?esc(bonito(g.unidad)):"", g.fecha?fmt(g.fecha):""].filter(Boolean).join(" · ")}</div>`:""}</div>
+        <div><h3>${esc(g.titulo)}</h3>${g.unidad?`<div class="date">${esc(bonito(g.unidad))}</div>`:""}</div>
         <div class="acciones">
           <a class="btn prim" href="${esc(g.archivo)}" download>${I.bajar}<span>Descargar</span></a>
           ${ver?`<button class="btn sec" data-ver="${i}" aria-label="Ver ${esc(g.titulo)}">${I.ojo}</button>`:""}
@@ -501,7 +501,7 @@ async function abrirVisor(g){
   const t = ++turnoVisor;
   document.getElementById("vbar").style.setProperty("--c", `var(${mat(g.asig).c})`);
   document.getElementById("vTitulo").textContent = g.titulo;
-  document.getElementById("vSub").textContent = `${g.asig} · ${g.curso}${g.fecha ? " · " + fmt(g.fecha) : ""}`;
+  document.getElementById("vSub").textContent = `${g.asig} · ${g.curso}`;
   const d = document.getElementById("vDesc"); d.href = g.archivo; d.innerHTML = `${I.bajar}<span>Descargar</span>`;
   const w = document.getElementById("vWa"); w.href = linkWa(g); w.innerHTML = I.wa;
   document.getElementById("vImp").innerHTML = I.imp;
