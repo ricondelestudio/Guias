@@ -481,7 +481,7 @@ function pintarUnidades(){
   const us = materia ? unidadesDe(curso, materia) : [];
   if (!us.length) { caja.hidden = true; return; }
   caja.hidden = false;
-  document.getElementById("tituloUnidades").textContent = `Chapters · ${nom(materia)}`;
+  document.getElementById("tituloUnidades").textContent = nom(materia);
   document.getElementById("unidades").innerHTML = us.map(u => {
     const n = guias.filter(g => g.curso===curso && g.asig===materia && g.unidad===u).length;
     const d = descr[`${curso}|${materia}|${u}`];
