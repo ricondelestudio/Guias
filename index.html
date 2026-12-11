@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rincon del Estudio</title>
+<title>¡Mamá, hay prueba!</title>
 <meta name="description" content="Guías escolares de 1° a 4° Básico para descargar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ffd54a'/%3E%3Cpath d='M12 20c7-3 14-3 20 1v28c-6-4-13-4-20-1z' fill='%23fff' stroke='%232f6fd6' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M52 20c-7-3-14-3-20 1v28c6-4 13-4 20-1z' fill='%23fff' stroke='%232f6fd6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="iconos/favicon-48.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
-<meta name="theme-color" content="#2f6fd6">
+<meta name="theme-color" content="#7a2fc0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rincon del Estudio">
+<meta name="apple-mobile-web-app-title" content="Mamá, hay prueba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f6f4ef; --card:#ffffff; --text:#22252b; --muted:#6b7079; --line:#e6e2d8;
-    --accent:#2f6fd6; --accent-2:#1f55b0; --accent-ink:#ffffff; --wa:#1fa855;
+    --accent:#7a2fc0; --accent-2:#5b1e97; --accent-ink:#ffffff; --wa:#1fa855;
     --lenguaje:#e0576b; --matematicas:#2f6fd6; --ciencias:#2e9e6a; --historia:#c98a1b; --ingles:#8a5cd1; --otros:#6b7079;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
   button{font:inherit}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* ---------- Encabezado con dibujos ---------- */
-  header{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);padding:26px 16px 78px;position:relative;overflow:hidden}
+  header{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-ink);padding:22px 16px 78px;position:relative;overflow:hidden}
   .wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
-  .brand{display:flex;align-items:center;gap:14px;max-width:560px}
-  .logo{width:72px;height:72px;flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))}
+  .brand{display:flex;align-items:center;gap:16px;max-width:560px}
+  .logo{width:170px;height:auto;flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
   header h1{margin:0;font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.01em}
   header p{margin:2px 0 0;opacity:.92}
+  header .lema{font-size:1.15em;font-weight:800;opacity:1}
+  header .lema2{font-size:.92em;opacity:.85}
   .instalar{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--accent-2);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
   .instalar[hidden]{display:none}
   dialog#ayuda{border:0;border-radius:18px;padding:22px;max-width:340px;background:var(--card);color:var(--text)}
@@ -98,10 +101,14 @@
   @keyframes burbuja{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-34px);opacity:0}}
   .doodles{opacity:.4}
   @media (prefers-reduced-motion:reduce){ .tubo *{animation:none!important} .tubo .vap{opacity:.6} }
-  @media (max-width:640px){ .libro{width:64px;height:46px;top:14px;transform:none;left:auto;right:10px} .tubo{display:none} .brand{padding-right:96px} .doodles{opacity:.25} }
+  @media (max-width:640px){
+    .libro{width:64px;height:46px;top:14px;transform:none;left:auto;right:10px} .tubo{display:none} .doodles{opacity:.25}
+    .brand{flex-direction:column;align-items:flex-start;gap:8px;padding-right:80px}
+    .logo{width:150px}
+  }
 
   /* ---------- Cursos ---------- */
-  .aviso{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 6px 18px rgba(31,85,176,.10)}
+  .aviso{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 6px 18px rgba(91,30,151,.10)}
   .aviso .ic{font-size:30px;line-height:1;flex-shrink:0}
   .aviso h2{margin:0 0 4px;font-size:18px;font-weight:900}
   .aviso p{margin:0;color:var(--muted);font-size:15px}
@@ -110,7 +117,7 @@
   .cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
   .curso{border:0;background:transparent;color:var(--text);font-weight:900;font-size:18px;padding:12px 6px;border-radius:14px;cursor:pointer;line-height:1.1}
   .curso small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:3px}
-  .curso[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,111,214,.35)}
+  .curso[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(122,47,192,.35)}
   .curso[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
 
   /* ---------- Asignaturas ---------- */
@@ -215,9 +222,9 @@
   }
 
   @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){--bg:#16181c;--card:#1f2228;--text:#eceef1;--muted:#9aa0aa;--line:#2c3038;--accent:#2a5fb8;--accent-2:#1b4790}
+    :root:not([data-theme="light"]){--bg:#16181c;--card:#1f2228;--text:#eceef1;--muted:#9aa0aa;--line:#2c3038;--accent:#6a2aa8;--accent-2:#4b1880}
   }
-  :root[data-theme="dark"]{--bg:#16181c;--card:#1f2228;--text:#eceef1;--muted:#9aa0aa;--line:#2c3038;--accent:#2a5fb8;--accent-2:#1b4790}
+  :root[data-theme="dark"]{--bg:#16181c;--card:#1f2228;--text:#eceef1;--muted:#9aa0aa;--line:#2c3038;--accent:#6a2aa8;--accent-2:#4b1880}
 </style>
 </head>
 <body>
@@ -263,24 +270,11 @@
   </svg>
 
   <div class="wrap brand">
-    <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
-      <circle cx="48" cy="48" r="46" fill="#ffd54a"/>
-      <circle cx="48" cy="48" r="46" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
-      <path d="M18 34c10-4 20-4 30 2v34c-10-6-20-6-30-2z" fill="#fff" stroke="#1f55b0" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M78 34c-10-4-20-4-30 2v34c10-6 20-6 30-2z" fill="#fff" stroke="#1f55b0" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M24 44c6-2 12-2 18 1M24 52c6-2 12-2 18 1M24 60c6-2 12-2 18 1" stroke="#9db9ea" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <path d="M54 45c6-3 12-3 18-1M54 53c6-3 12-3 18-1" stroke="#9db9ea" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <g transform="rotate(-38 66 30)">
-        <rect x="58" y="14" width="10" height="30" rx="2" fill="#e0576b"/>
-        <rect x="58" y="14" width="10" height="6" rx="2" fill="#f4a6b2"/>
-        <path d="M58 44l5 9 5-9z" fill="#f5d7a8"/>
-        <path d="M61.6 50.5l1.4 2.5 1.4-2.5z" fill="#22252b"/>
-      </g>
-      <path d="M24 18l2 5 5 .5-4 3.3 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.3 5-.5z" fill="#fff"/>
-    </svg>
+    <img class="logo" src="iconos/logo.png" alt="¡Mamá, hay prueba!" width="460" height="370">
     <div>
-      <h1>Rincon del Estudio</h1>
-      <p>Elige el curso y la asignatura para ver y descargar las guías.</p>
+      <h1 class="sr">¡Mamá, hay prueba!</h1>
+      <p class="lema">Guías listas para salvar la tarde.</p>
+      <p class="lema2">Resúmenes y ejercicios sin estrés, material de estudio listo para imprimir.</p>
       <button class="instalar" id="instalar" hidden>📲 Agregar al celular</button>
     </div>
   </div>
@@ -303,10 +297,10 @@
 
 <div class="panel">
   <aside class="aviso" aria-label="Sobre esta página">
-    <div class="ic" aria-hidden="true">💙</div>
+    <div class="ic" aria-hidden="true">💜</div>
     <div>
       <h2>¿Por qué existe esta página?</h2>
-      <p>Rincon del Estudio nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1° a 4° Básico. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
+      <p>¡Mamá, hay prueba! nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1° a 4° Básico. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
     </div>
   </aside>
   <div class="cursos" id="cursos" role="group" aria-label="Cursos"></div>
