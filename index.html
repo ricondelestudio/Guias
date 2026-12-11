@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡Mamá, hay prueba!</title>
-<meta name="description" content="Guías escolares de 1° a 4° Básico para descargar.">
+<meta name="description" content="Guías escolares de 1st a 4th Grade para descargar.">
 <link rel="icon" type="image/png" href="iconos/favicon-48.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
@@ -300,16 +300,16 @@
     <div class="ic" aria-hidden="true">💜</div>
     <div>
       <h2>¿Por qué existe esta página?</h2>
-      <p>¡Mamá, hay prueba! nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1° a 4° Básico. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
+      <p>¡Mamá, hay prueba! nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1st a 4th Grade. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
     </div>
   </aside>
   <div class="cursos" id="cursos" role="group" aria-label="Cursos"></div>
 
-  <h2 id="tituloMaterias">Asignaturas</h2>
+  <h2 id="tituloMaterias">Subjects</h2>
   <div class="materias" id="materias"></div>
 
   <div id="unidadesBox" hidden>
-    <h2 id="tituloUnidades">Unidades</h2>
+    <h2 id="tituloUnidades">Chapters</h2>
     <div class="unidades" id="unidades"></div>
   </div>
 
@@ -345,6 +345,8 @@
 
 <script>
 const CURSOS = ["1° Básico","2° Básico","3° Básico","4° Básico"];
+const GRADO = {"1° Básico":"1st Grade","2° Básico":"2nd Grade","3° Básico":"3rd Grade","4° Básico":"4th Grade","5° Básico":"5th Grade"};
+const gra = c => GRADO[c] || c;   // curso que se muestra (en inglés)
 const SVG = {
   lenguaje:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M5 12c6-3 13-3 19 1v25c-6-4-13-4-19-1z" fill="#fff"/><path d="M43 12c-6-3-13-3-19 1v25c6-4 13-4 19-1z" fill="#fff"/><text x="14.5" y="30" font-family="Nunito,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none">A</text><text x="33.5" y="30" font-family="Nunito,sans-serif" font-size="12" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none">a</text></svg>',
   matematicas:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><rect x="5" y="5" width="38" height="38" rx="9" fill="#fff"/><path d="M16 11v10M11 16h10M27 16h10M12 28l8 8M20 28l-8 8M27 32h10"/><circle cx="32" cy="27.5" r="1.3" fill="currentColor"/><circle cx="32" cy="36.5" r="1.3" fill="currentColor"/></svg>',
@@ -353,11 +355,11 @@ const SVG = {
   ingles:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H23l-9 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff"/><text x="24" y="26.5" font-family="Nunito,sans-serif" font-size="13" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none">Hi!</text></svg>'
 };
 const MATERIAS = [
-  {n:"Lenguaje", c:"--lenguaje", i:SVG.lenguaje},
-  {n:"Matemáticas", c:"--matematicas", i:SVG.matematicas},
-  {n:"Ciencias", c:"--ciencias", i:SVG.ciencias},
-  {n:"Historia", c:"--historia", i:SVG.historia},
-  {n:"Inglés", c:"--ingles", i:SVG.ingles}
+  {n:"Lenguaje", en:"Lenguaje", c:"--lenguaje", i:SVG.lenguaje},
+  {n:"Matemáticas", en:"Math", c:"--matematicas", i:SVG.matematicas},
+  {n:"Ciencias", en:"Science", c:"--ciencias", i:SVG.ciencias},
+  {n:"Historia", en:"Social Studies", c:"--historia", i:SVG.historia},
+  {n:"Inglés", en:"English", c:"--ingles", i:SVG.ingles}
 ];
 // Guías de ejemplo (solo para ver la página en el computador antes de publicarla)
 const EJEMPLO = [
@@ -367,6 +369,7 @@ const EJEMPLO = [
   {curso:"3° Básico", asig:"Ciencias", titulo:"El ciclo del agua", fecha:"2026-11-14", archivo:"#"}
 ];
 const mat = n => MATERIAS.find(m=>m.n===n) || {n, c:"--otros", i:""};
+const nom = n => mat(n).en || n;   // nombre que se muestra (en inglés)
 const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const fmt = f => { if(!f) return ""; const [y,m,d]=f.split("-"); return `${+d} de ${meses[m-1]} ${y}`; };
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
@@ -409,12 +412,12 @@ const vigia = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersect
 
 // ---------- Compartir ----------
 const linkGuia = g => `${location.origin}${location.pathname}?g=${encodeURIComponent(g.archivo)}`;
-const linkWa = g => "https://wa.me/?text=" + encodeURIComponent(`📚 Guía de ${g.asig} (${g.curso}): ${g.titulo}\n${linkGuia(g)}`);
+const linkWa = g => "https://wa.me/?text=" + encodeURIComponent(`📚 Guía de ${nom(g.asig)} (${gra(g.curso)}): ${g.titulo}\n${linkGuia(g)}`);
 
 // ---------- Estado y pintado ----------
 let guias = [], curso = CURSOS[0], materia = null, unidad = null;
 let descr = {}, clavesDesc = new Set();   // descripciones de carpetas: "curso|asignatura|unidad"
-const bonito = t => String(t).replace(/_/g, " ");
+const bonito = t => String(t).replace(/_/g, " ").replace(/^cap[ií]tulo\b/i, "Chapter");
 const unidadesDe = (c, a) => {
   const u = new Set(guias.filter(g => g.curso===c && g.asig===a && g.unidad).map(g => g.unidad));
   clavesDesc.forEach(k => { const [kc, ka, ku] = k.split("|"); if (kc===c && ka===a && ku) u.add(ku); });
@@ -425,30 +428,30 @@ try { const s = localStorage.getItem("curso"); if (CURSOS.includes(s)) curso = s
 
 function pintarCursos(){
   document.getElementById("cursos").innerHTML = CURSOS.map(c => {
-    const [num, nivel] = c.split(" ");
+    const [num, nivel] = gra(c).split(" ");
     return `<button class="curso" aria-pressed="${c===curso}" data-c="${c}">${num}<small>${nivel}</small></button>`;
   }).join("");
 }
 function pintarMaterias(){
-  document.getElementById("tituloMaterias").textContent = `Asignaturas de ${curso}`;
+  document.getElementById("tituloMaterias").textContent = `Subjects · ${gra(curso)}`;
   document.getElementById("materias").innerHTML = MATERIAS.map(m => {
     const n = guias.filter(g => g.curso===curso && g.asig===m.n).length;
     return `<button class="materia" style="--c:var(${m.c})" aria-pressed="${materia===m.n}" data-m="${m.n}">
-      <div class="ico">${m.i}</div><b>${m.n}</b><span>${n} guía${n===1?"":"s"}</span>${descr[`${curso}|${m.n}|`] ? `<em class="desc">${esc(descr[`${curso}|${m.n}|`])}</em>` : ""}</button>`;
+      <div class="ico">${m.i}</div><b>${nom(m.n)}</b><span>${n} guía${n===1?"":"s"}</span>${descr[`${curso}|${m.n}|`] ? `<em class="desc">${esc(descr[`${curso}|${m.n}|`])}</em>` : ""}</button>`;
   }).join("");
 }
 const vacio = `<div class="empty"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 22c13-5 26-5 40 3v44c-14-8-27-8-40-3z" fill="#fff" stroke="#9aa0aa" stroke-width="3" stroke-linejoin="round"/><path d="M100 22c-13-5-26-5-40 3v44c14-8 27-8 40-3z" fill="#fff" stroke="#9aa0aa" stroke-width="3" stroke-linejoin="round"/><path d="M88 8l3 7 7 .7-5.3 4.8 1.5 7-6.2-3.6-6.2 3.6 1.5-7-5.3-4.8 7-.7z" fill="#ffd54a"/></svg>Todavía no hay guías aquí. ¡Pronto se subirán!</div>`;
 
 function pintarLista(){
   const q = document.getElementById("q").value.trim().toLowerCase();
-  document.getElementById("tituloLista").textContent = materia ? (unidad ? `${materia} · ${bonito(unidad)}` : `Guías de ${materia}`) : `Todas las guías de ${curso}`;
+  document.getElementById("tituloLista").textContent = materia ? (unidad ? `${nom(materia)} · ${bonito(unidad)}` : `Guías de ${nom(materia)}`) : `Todas las guías de ${gra(curso)}`;
   const dl = document.getElementById("descLista");
   const txt = materia ? (descr[`${curso}|${materia}|${unidad || ""}`] || "") : "";
   dl.textContent = txt; dl.hidden = !txt || !materia;
   // Las guías solo se muestran al entrar a una carpeta: asignatura sin unidades, o una unidad elegida
   const us = materia ? unidadesDe(curso, materia) : [];
   const sinElegir = !materia || (us.length && !unidad);
-  const res = guias.filter(g => g.curso===curso && materia && g.asig===materia && (unidad ? g.unidad===unidad : (!us.length || !g.unidad)) && (g.titulo+" "+g.asig).toLowerCase().includes(q))
+  const res = guias.filter(g => g.curso===curso && materia && g.asig===materia && (unidad ? g.unidad===unidad : (!us.length || !g.unidad)) && (g.titulo+" "+g.asig+" "+nom(g.asig)).toLowerCase().includes(q))
                    .sort((a,b)=>b.fecha.localeCompare(a.fecha) || a.titulo.localeCompare(b.titulo));
   const ocultar = !materia || (sinElegir && !res.length && !q);
   document.getElementById("herramientas").style.display = ocultar ? "none" : "";
@@ -458,7 +461,7 @@ function pintarLista(){
     const i = guias.indexOf(g), ver = VISIBLE.test(g.archivo);
     return `<article class="tarjeta" style="--c:var(${mat(g.asig).c})">
       <button class="portada" ${ver?`data-ver="${i}"`:"disabled"} data-src="${esc(g.archivo)}" ${g.portada?`data-portada="${esc(g.portada)}"`:""} aria-label="Ver ${esc(g.titulo)}">
-        <span class="cinta">${esc(g.asig)}</span><span class="ph">📄</span>
+        <span class="cinta">${esc(nom(g.asig))}</span><span class="ph">📄</span>
         ${ver?`<span class="lupa">${I.ojo} Ver guía</span>`:""}
       </button>
       <div class="cuerpo">
@@ -478,7 +481,7 @@ function pintarUnidades(){
   const us = materia ? unidadesDe(curso, materia) : [];
   if (!us.length) { caja.hidden = true; return; }
   caja.hidden = false;
-  document.getElementById("tituloUnidades").textContent = `Unidades de ${materia}`;
+  document.getElementById("tituloUnidades").textContent = `Chapters · ${nom(materia)}`;
   document.getElementById("unidades").innerHTML = us.map(u => {
     const n = guias.filter(g => g.curso===curso && g.asig===materia && g.unidad===u).length;
     const d = descr[`${curso}|${materia}|${u}`];
@@ -495,7 +498,7 @@ async function abrirVisor(g){
   const t = ++turnoVisor;
   document.getElementById("vbar").style.setProperty("--c", `var(${mat(g.asig).c})`);
   document.getElementById("vTitulo").textContent = g.titulo;
-  document.getElementById("vSub").textContent = `${g.asig} · ${g.curso}`;
+  document.getElementById("vSub").textContent = `${nom(g.asig)} · ${gra(g.curso)}`;
   const d = document.getElementById("vDesc"); d.href = g.archivo; d.innerHTML = `${I.bajar}<span>Descargar</span>`;
   const w = document.getElementById("vWa"); w.href = linkWa(g); w.innerHTML = I.wa;
   document.getElementById("vImp").innerHTML = I.imp;
