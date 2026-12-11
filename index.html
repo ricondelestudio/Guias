@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡Mamá, hay prueba!</title>
-<meta name="description" content="Guías escolares de 1st a 4th Grade para descargar.">
+<meta name="description" content="Guías escolares de 1st a 5th Grade para descargar.">
 <link rel="icon" type="image/png" href="iconos/favicon-48.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
@@ -114,7 +114,7 @@
   .aviso p{margin:0;color:var(--muted);font-size:15px}
   .aviso p b{color:var(--text)}
   .panel{max-width:1040px;margin:-54px auto 0;padding:0 16px;position:relative;z-index:2}
-  .cursos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .cursos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--card);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
   .curso{border:0;background:transparent;color:var(--text);font-weight:900;font-size:18px;padding:12px 6px;border-radius:14px;cursor:pointer;line-height:1.1}
   .curso small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:3px}
   .curso[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(122,47,192,.35)}
@@ -300,7 +300,7 @@
     <div class="ic" aria-hidden="true">💜</div>
     <div>
       <h2>¿Por qué existe esta página?</h2>
-      <p>¡Mamá, hay prueba! nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1st a 4th Grade. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
+      <p>¡Mamá, hay prueba! nació para que las familias tengan <b>en un solo lugar</b> las guías de estudio de 1st a 5th Grade. Nuestro objetivo es <b>apoyar el aprendizaje en casa</b>: puedes ver cada guía, descargarla, imprimirla o compartirla por WhatsApp, gratis y sin registrarte. Hecha con cariño por apoderados.</p>
     </div>
   </aside>
   <div class="cursos" id="cursos" role="group" aria-label="Cursos"></div>
@@ -344,7 +344,7 @@
 <iframe id="impresion" title="Impresión" style="position:fixed;width:0;height:0;border:0;visibility:hidden" aria-hidden="true"></iframe>
 
 <script>
-const CURSOS = ["1° Básico","2° Básico","3° Básico","4° Básico"];
+const CURSOS = ["1° Básico","2° Básico","3° Básico","4° Básico","5° Básico"];
 const GRADO = {"1° Básico":"1st Grade","2° Básico":"2nd Grade","3° Básico":"3rd Grade","4° Básico":"4th Grade","5° Básico":"5th Grade"};
 const gra = c => GRADO[c] || c;   // curso que se muestra (en inglés)
 const SVG = {
@@ -602,7 +602,7 @@ document.getElementById("q").addEventListener("input", pintarLista);
 
 // ---------- Lectura de las guías desde las carpetas de GitHub ----------
 // Carpetas: guias/<curso>/<asignatura>/<archivo>
-const CARPETA_CURSO = {"1-basico":"1° Básico","2-basico":"2° Básico","3-basico":"3° Básico","4-basico":"4° Básico"};
+const CARPETA_CURSO = {"1-basico":"1° Básico","2-basico":"2° Básico","3-basico":"3° Básico","4-basico":"4° Básico","5-basico":"5° Básico"};
 const CARPETA_MATERIA = {"lenguaje":"Lenguaje","matematicas":"Matemáticas","ciencias":"Ciencias","historia":"Historia","ingles":"Inglés"};
 const EXT = /\.(pdf|docx?|pptx?|xlsx?|jpe?g|png)$/i;
 
