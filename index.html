@@ -444,7 +444,7 @@ const vacio = `<div class="empty"><svg viewBox="0 0 120 80" aria-hidden="true"><
 
 function pintarLista(){
   const q = document.getElementById("q").value.trim().toLowerCase();
-  document.getElementById("tituloLista").textContent = materia ? (unidad ? `${nom(materia)} · ${bonito(unidad)}` : `Guías de ${nom(materia)}`) : `Todas las guías de ${gra(curso)}`;
+  document.getElementById("tituloLista").textContent = materia ? (unidad ? `${nom(materia)} · ${bonito(unidad)}` : nom(materia)) : `Todas las guías de ${gra(curso)}`;
   const dl = document.getElementById("descLista");
   const txt = materia ? (descr[`${curso}|${materia}|${unidad || ""}`] || "") : "";
   dl.textContent = txt; dl.hidden = !txt || !materia;
