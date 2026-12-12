@@ -645,11 +645,57 @@ async function cargarGuias(){
   const usuario = h.replace(".github.io","");
   const repo = location.pathname.split("/").filter(Boolean)[0] || h;
   for (const rama of ["main","master"]) {
-    const r = await fetch(`https://api.github.com/repos/${usuario}/${repo}/git/trees/${rama}?recursive=1`);
+    const r = await fetch(`https://api.github.com/repos/${usuario}/${repo}/git/trees/${rama}?recursive=1`, {cache:"no-store"});
     if (r.ok) { const d = await r.json(); return desdeRutas(d.tree.filter(t=>t.type==="blob").map(t=>t.path)); }
   }
   throw new Error("sin acceso");
 }
+
+// ---------- Actualizar sola al abrir la app ----------
+// Al volver a la app revisa si hay guías nuevas o una versión nueva de la página.
+let hashPagina = null, ultimaRevision = Date.now();
+const hashTexto = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); };
+async function leerPagina(){
+  const r = await fetch(location.pathname + "?t=" + Date.now(), {cache:"no-store"});
+  if (!r.ok) throw new Error("sin página");
+  return hashTexto(await r.text());
+}
+function recargar(){
+  const q = new URLSearchParams(location.search); q.delete("g"); q.set("v", Date.now());
+  location.replace(location.pathname + "?" + q.toString());
+}
+// Quita el ?v= de la dirección después de una recarga
+if (new URLSearchParams(location.search).has("v")) {
+  const q = new URLSearchParams(location.search); q.delete("v");
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+}
+leerPagina().then(h => {
+  let antes = null; try { antes = localStorage.getItem("versionPagina"); localStorage.setItem("versionPagina", h); } catch(e){}
+  const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  // Si el teléfono abrió una copia guardada y la página ya cambió, la vuelve a cargar
+  if (nav && nav.transferSize === 0 && antes && antes !== h) recargar();
+  else hashPagina = h;
+}).catch(() => {});
+
+async function revisarAlVolver(){
+  if (document.hidden || Date.now() - ultimaRevision < 30000) return;
+  ultimaRevision = Date.now();
+  try {
+    const h = await leerPagina();
+    if (hashPagina && h !== hashPagina) { try { localStorage.setItem("versionPagina", h); } catch(e){} recargar(); return; }
+    hashPagina = h;
+  } catch(e) {}
+  try {
+    const d = await cargarGuias();
+    guias = d.guias; clavesDesc = new Set(d.descs.map(x => x.clave)); descr = {};
+    await cargarDescripciones(d.descs);
+    if (materia && !guias.some(g => g.curso===curso && g.asig===materia)) { materia = null; unidad = null; }
+    if (unidad && !guias.some(g => g.curso===curso && g.asig===materia && g.unidad===unidad)) unidad = null;
+    pintar();
+  } catch(e) {}
+}
+document.addEventListener("visibilitychange", revisarAlVolver);
+addEventListener("pageshow", e => { if (e.persisted) revisarAlVolver(); });
 
 cargarGuias().then(async d => {
   guias = d.guias; clavesDesc = new Set(d.descs.map(x => x.clave));
